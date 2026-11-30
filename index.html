@@ -72,6 +72,11 @@
       box-shadow: 0 18px 38px -14px rgba(0, 242, 254, 0.18);
     }
 
+    html, body {
+      overflow-x: hidden;
+      max-width: 100%;
+    }
+
     .hero-glow {
       position: absolute;
       top: -120px;
@@ -100,30 +105,32 @@
 </head>
 <body class="bg-[#040711] text-slate-100 font-sans antialiased selection:bg-cyan-400 selection:text-slate-950 overflow-x-hidden relative saas-grid-bg">
 
-  <!-- Ambient Glows -->
-  <div class="hero-glow"></div>
-  <div class="fixed top-1/3 -right-48 w-96 h-96 bg-sky-600/10 rounded-full blur-3xl pointer-events-none z-0"></div>
-  <div class="fixed bottom-0 -left-48 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none z-0"></div>
+  <!-- Ambient Glows (Contenidos para evitar scroll horizontal en móvil) -->
+  <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+    <div class="hero-glow"></div>
+    <div class="absolute top-1/3 -right-48 w-96 h-96 bg-sky-600/10 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-0 -left-48 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl"></div>
+  </div>
 
   <!-- NAVEGACIÓN SUPERIOR -->
-  <header class="glass-nav fixed top-0 w-full z-50">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+  <header class="glass-nav fixed top-0 left-0 right-0 w-full z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
 
       <!-- LOGO OFICIAL KAIROS IA -->
-      <a href="#" class="flex items-center gap-3 group shrink-0">
-        <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-cyan-400 to-blue-600 p-[1.5px] shadow-md shadow-cyan-500/20 group-hover:scale-105 transition-transform overflow-hidden">
+      <a href="#" class="flex items-center gap-2.5 sm:gap-3 group min-w-0">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-tr from-cyan-400 to-blue-600 p-[1.5px] shadow-md shadow-cyan-500/20 group-hover:scale-105 transition-transform overflow-hidden shrink-0">
           <img src="./logo_k_icon.png" alt="KAIROS IA Logo" class="w-full h-full object-cover rounded-[10px]">
         </div>
-        <div>
+        <div class="min-w-0">
           <div class="flex items-center gap-2">
-            <span class="text-xl font-black tracking-tight text-white">KAIROS <span class="text-gradient-cyan">IA</span></span>
+            <span class="text-lg sm:text-xl font-black tracking-tight text-white truncate">KAIROS <span class="text-gradient-cyan">IA</span></span>
             <span class="hidden sm:inline-block px-2 py-0.5 text-[11px] font-mono font-bold bg-cyan-500/10 text-cyan-300 border border-cyan-500/30 rounded-full">+3 AÑOS I+D</span>
           </div>
-          <span class="text-xs text-slate-400 font-medium block">Ingeniería Web &amp; Automatización</span>
+          <span class="text-[11px] sm:text-xs text-slate-400 font-medium block truncate">Ingeniería Web &amp; IA</span>
         </div>
       </a>
 
-      <!-- LINKS DE NAVEGACIÓN -->
+      <!-- LINKS DE NAVEGACIÓN (ESCRITORIO) -->
       <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-300">
         <a href="#soluciones" class="hover:text-cyan-400 transition-colors">Servicios</a>
         <a href="#simulador" class="hover:text-cyan-400 transition-colors">Simulador IA</a>
@@ -132,17 +139,35 @@
         <a href="#modalidades" class="hover:text-cyan-400 transition-colors">Cómo Trabajamos</a>
       </nav>
 
-      <!-- CTA BOTÓN -->
-      <div class="shrink-0">
-        <a href="#contacto" class="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-600 hover:from-cyan-300 hover:to-blue-500 text-slate-950 font-bold text-sm transition-all shadow-lg shadow-cyan-500/20">
-          Auditoría Gratuita
+      <!-- CTA BOTÓN + MENÚ MÓVIL -->
+      <div class="flex items-center gap-2.5 shrink-0">
+        <a href="#contacto" class="inline-flex items-center justify-center px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-600 hover:from-cyan-300 hover:to-blue-500 text-slate-950 font-bold text-xs sm:text-sm transition-all shadow-lg shadow-cyan-500/20">
+          Auditoría Gratis
         </a>
+        <button onclick="toggleMobileMenu()" aria-label="Abrir menú" class="lg:hidden w-10 h-10 rounded-xl bg-slate-900/90 border border-cyan-500/30 flex items-center justify-center text-cyan-300 hover:bg-slate-800 transition">
+          <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+          <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
       </div>
 
     </div>
+
+    <!-- MENÚ DESPLEGABLE MÓVIL -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-[#060c1a]/95 backdrop-blur-xl border-b border-cyan-500/20 px-4 py-4 space-y-2">
+      <a href="#soluciones" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-200 hover:bg-cyan-500/10 hover:text-cyan-300 transition">Servicios</a>
+      <a href="#simulador" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-200 hover:bg-cyan-500/10 hover:text-cyan-300 transition">Simulador IA</a>
+      <a href="#calculadora" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-200 hover:bg-cyan-500/10 hover:text-cyan-300 transition">Calculadora ROI</a>
+      <a href="#autoridad" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-200 hover:bg-cyan-500/10 hover:text-cyan-300 transition">Trayectoria</a>
+      <a href="#modalidades" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-200 hover:bg-cyan-500/10 hover:text-cyan-300 transition">Cómo Trabajamos</a>
+      <a href="#contacto" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl text-sm font-bold text-center bg-gradient-to-r from-cyan-400 to-blue-600 text-slate-950 mt-2">Solicitar Auditoría Gratuita</a>
+    </div>
   </header>
 
-  <main class="relative z-10 pt-28">
+  <main class="relative z-10 pt-24 sm:pt-28 overflow-x-hidden w-full">
 
     <!-- ========================================================= -->
     <!-- HERO SECTION (PROPORCIONADO, LIMPIO Y EJECUTIVO)          -->
@@ -938,6 +963,21 @@
       const whatsappText = `¡Hola KAIROS IA! Soy ${name} (${niche}). Me interesa: ${interest}. Mi contacto es ${phone}. Quiero solicitar una auditoría y propuesta a medida.`;
       const whatsappUrl = `https://wa.me/34627300599?text=${encodeURIComponent(whatsappText)}`;
       window.open(whatsappUrl, '_blank');
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const openIcon = document.getElementById('menu-icon-open');
+      const closeIcon = document.getElementById('menu-icon-close');
+      menu.classList.toggle('hidden');
+      openIcon.classList.toggle('hidden');
+      closeIcon.classList.toggle('hidden');
+    }
+
+    function closeMobileMenu() {
+      document.getElementById('mobile-menu').classList.add('hidden');
+      document.getElementById('menu-icon-open').classList.remove('hidden');
+      document.getElementById('menu-icon-close').classList.add('hidden');
     }
 
     function escapeHtml(str) {
