@@ -1,0 +1,12 @@
+# Ignorar archivos internos, vídeos, audios, PDFs y scripts locales
+*.mp4
+*.mp3
+*.ps1
+*.pdf
+*.md
+infografia_*
+anuncio_*
+apertura_*
+inauguracion_*
+kairos_ia_*
+logo_kairos.jpg
