@@ -615,25 +615,9 @@
       font-size: var(--text-body);
     }
 
-    .wa-float {
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
-      z-index: 50;
-      background-color: var(--success);
-      color: #ffffff;
-      padding: 14px 22px;
-      border-radius: 999px;
-      text-decoration: none;
-      font-size: var(--text-sm);
-      font-weight: 700;
-      box-shadow: 0 16px 32px -12px rgba(5, 150, 105, 0.55);
-    }
-
     .site-footer {
       border-top: 1px solid var(--border-light);
-      padding-top: 32px;
-      padding-bottom: 92px;
+      padding-block: 32px;
       font-size: var(--text-sm);
       color: var(--ink-muted);
     }
@@ -938,10 +922,9 @@
         <div class="lead-box">
           <div>
             <h2 class="section-heading">Solicita tu auditoría gratuita</h2>
-            <p class="section-desc">Cuéntanos qué quieres modernizar o automatizar y te respondemos hoy mismo por WhatsApp o correo con ideas concretas para tu caso.</p>
+            <p class="section-desc">Cuéntanos qué quieres modernizar o automatizar y te respondemos hoy mismo por correo o WhatsApp con ideas concretas para tu caso.</p>
             <p style="margin-top: 16px; font-size: var(--text-sm); color: var(--ink-muted);">
-              ¿Prefieres escribirnos por email?<br>
-              <a href="mailto:kairos@kairosia.online?subject=Solicitud%20de%20informaci%C3%B3n%20KAIROS" style="color: var(--accent); font-weight: 700; text-decoration: none;">kairos@kairosia.online</a>
+              Contacto directo: <a href="mailto:kairos@kairosia.online?subject=Solicitud%20de%20auditor%C3%ADa%20KAIROS" style="color: var(--accent); font-weight: 700; text-decoration: none;">kairos@kairosia.online</a>
             </p>
           </div>
 
@@ -968,9 +951,9 @@
                 <option value="Vídeos IA comerciales">Vídeos IA comerciales</option>
               </select>
             </div>
-            <button type="submit" class="btn btn-primary" style="width:100%;">Enviar por WhatsApp</button>
-            <div style="text-align:center; font-size: var(--text-xs); color: var(--ink-muted); margin-top: 6px;">
-              O escríbenos directo a <a href="mailto:kairos@kairosia.online?subject=Solicitud%20de%20informaci%C3%B3n%20KAIROS" style="color: var(--accent); font-weight: 600; text-decoration: none;">kairos@kairosia.online</a>
+            <div style="display:flex; flex-direction:column; gap:10px; margin-top:4px;">
+              <button type="submit" class="btn btn-primary" style="width:100%;">Enviar por Email</button>
+              <button type="button" onclick="handleWhatsAppSubmit()" class="btn btn-secondary" style="width:100%;">Enviar por WhatsApp</button>
             </div>
           </form>
         </div>
@@ -978,10 +961,6 @@
     </section>
 
   </main>
-
-  <a href="https://wa.me/34627300599?text=Hola%20KAIROS%2C%20quiero%20informaci%C3%B3n%20para%20modernizar%20y%20automatizar%20mi%20negocio" target="_blank" class="wa-float">
-    Hablar por WhatsApp
-  </a>
 
   <footer class="site-footer">
     <div class="container footer-inner">
@@ -1042,12 +1021,27 @@
       document.getElementById('calc-extra-money').innerText = '+' + extraRevenue.toLocaleString('es-ES') + ' € / mes';
     }
 
+    function getLeadData() {
+      return {
+        name: document.getElementById('lead-name').value.trim(),
+        phone: document.getElementById('lead-phone').value.trim(),
+        niche: document.getElementById('lead-niche').value.trim(),
+        interest: document.getElementById('lead-interest').value
+      };
+    }
+
     function handleFormSubmit(e) {
       e.preventDefault();
-      const name = document.getElementById('lead-name').value;
-      const phone = document.getElementById('lead-phone').value;
-      const niche = document.getElementById('lead-niche').value;
-      const interest = document.getElementById('lead-interest').value;
+      const { name, phone, niche, interest } = getLeadData();
+      const subject = `Auditoría gratuita KAIROS - ${name} (${niche})`;
+      const body = `Hola equipo de KAIROS,\n\nQuiero solicitar una auditoría gratuita:\n- Nombre: ${name}\n- Teléfono / WhatsApp: ${phone}\n- Sector: ${niche}\n- Interés principal: ${interest}\n\nUn saludo.`;
+      window.location.href = `mailto:kairos@kairosia.online?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    }
+
+    function handleWhatsAppSubmit() {
+      const form = document.querySelector('.lead-form');
+      if (!form.reportValidity()) return;
+      const { name, phone, niche, interest } = getLeadData();
       const whatsappText = `¡Hola KAIROS! Soy ${name} (${niche}). Me interesa: ${interest}. Mi contacto es ${phone}. Quiero solicitar una auditoría gratuita.`;
       window.open(`https://wa.me/34627300599?text=${encodeURIComponent(whatsappText)}`, '_blank');
     }
